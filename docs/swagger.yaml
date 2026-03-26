@@ -1,0 +1,1184 @@
+basePath: /api/v1
+definitions:
+  schemas.AlertNotificationResponse:
+    properties:
+      message_count:
+        example: 9
+        type: integer
+      threshold:
+        example: 5
+        type: integer
+    type: object
+  schemas.BrandAlertsRequest:
+    properties:
+      enabled:
+        example: false
+        type: boolean
+      threshold:
+        example: 5
+        minimum: 0
+        type: integer
+    type: object
+  schemas.BrandAlertsResponse:
+    properties:
+      enabled:
+        example: false
+        type: boolean
+      last_notified_period_start:
+        example: "2026-03-15T09:00:00Z"
+        format: date-time
+        type: string
+      threshold:
+        example: 5
+        type: integer
+    type: object
+  schemas.BrandAlertsUpdateRequest:
+    properties:
+      enabled:
+        example: false
+        type: boolean
+      threshold:
+        example: 5
+        minimum: 0
+        type: integer
+    type: object
+  schemas.BrandMutationResponse:
+    properties:
+      brand:
+        $ref: '#/definitions/schemas.BrandResponse'
+    type: object
+  schemas.BrandResponse:
+    properties:
+      alerts:
+        $ref: '#/definitions/schemas.BrandAlertsResponse'
+      id:
+        example: 1
+        type: integer
+      keywords:
+        items:
+          $ref: '#/definitions/schemas.KeywordResponse'
+        type: array
+      logo_url:
+        example: https://cdn.example.com/acme.png
+        format: uri
+        type: string
+      name:
+        example: Acme
+        type: string
+    type: object
+  schemas.BrandSourceMutationResponse:
+    properties:
+      brand_id:
+        example: 1
+        type: integer
+      source:
+        $ref: '#/definitions/schemas.SourceResponse'
+    type: object
+  schemas.CreateBrandRequest:
+    properties:
+      alerts:
+        $ref: '#/definitions/schemas.BrandAlertsRequest'
+      keywords:
+        items:
+          type: string
+        type: array
+      logo_url:
+        format: uri
+        maxLength: 2048
+        type: string
+      name:
+        maxLength: 255
+        type: string
+    required:
+    - name
+    type: object
+  schemas.CreateBrandSourceRequest:
+    properties:
+      key:
+        example: brandradar-rss
+        maxLength: 100
+        type: string
+    required:
+    - key
+    type: object
+  schemas.DeleteBrandResponse:
+    properties:
+      id:
+        example: 1
+        type: integer
+      success:
+        example: true
+        type: boolean
+    type: object
+  schemas.DeleteBrandSourceResponse:
+    properties:
+      brand_id:
+        example: 1
+        type: integer
+      source_id:
+        example: 5
+        type: integer
+      success:
+        example: true
+        type: boolean
+    type: object
+  schemas.ErrorDetail:
+    properties:
+      field:
+        example: email
+        type: string
+      param:
+        example: "8"
+        type: string
+      rule:
+        example: email
+        type: string
+    type: object
+  schemas.ErrorResponse:
+    properties:
+      details:
+        items:
+          $ref: '#/definitions/schemas.ErrorDetail'
+        type: array
+      error:
+        example: Invalid request payload
+        type: string
+      result:
+        type: object
+    type: object
+  schemas.GetBrandGraphResponse:
+    properties:
+      brand_id:
+        example: 1
+        type: integer
+      graph_data:
+        items:
+          $ref: '#/definitions/schemas.ListBrandTopicsGraphDataPoint'
+        type: array
+    type: object
+  schemas.GetProfileResponse:
+    properties:
+      created_at:
+        format: date-time
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  schemas.HealthResponse:
+    properties:
+      status:
+        example: ok
+        type: string
+    type: object
+  schemas.KeywordResponse:
+    properties:
+      id:
+        example: 1
+        type: integer
+      text:
+        example: acme
+        type: string
+    type: object
+  schemas.ListBrandSourcesResponse:
+    properties:
+      available_sources:
+        items:
+          $ref: '#/definitions/schemas.SourceResponse'
+        type: array
+      brand_id:
+        example: 1
+        type: integer
+      sources:
+        items:
+          $ref: '#/definitions/schemas.SourceResponse'
+        type: array
+    type: object
+  schemas.ListBrandTopicsGraphDataPoint:
+    properties:
+      message_count:
+        example: 12
+        type: integer
+      timestamp:
+        example: 1700000000
+        type: integer
+    type: object
+  schemas.ListBrandTopicsResponse:
+    properties:
+      brand_id:
+        example: 1
+        type: integer
+      ml_status:
+        $ref: '#/definitions/schemas.MLStatusResponse'
+      notifications:
+        items:
+          $ref: '#/definitions/schemas.AlertNotificationResponse'
+        type: array
+      refreshing:
+        example: false
+        type: boolean
+      topics:
+        items:
+          $ref: '#/definitions/schemas.TopicResponse'
+        type: array
+    type: object
+  schemas.ListBrandsResponse:
+    properties:
+      brands:
+        items:
+          $ref: '#/definitions/schemas.BrandResponse'
+        type: array
+    type: object
+  schemas.LoginRequest:
+    properties:
+      email:
+        format: email
+        maxLength: 255
+        type: string
+      password:
+        maxLength: 72
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  schemas.LoginResponse:
+    properties:
+      success:
+        type: boolean
+      token:
+        type: string
+    type: object
+  schemas.LogoutResponse:
+    properties:
+      success:
+        type: boolean
+    type: object
+  schemas.MLStatusResponse:
+    properties:
+      finished_at:
+        format: date-time
+        type: string
+      job_id:
+        example: 12
+        type: integer
+      reason:
+        example: ml timeout
+        type: string
+      started_at:
+        format: date-time
+        type: string
+      state:
+        example: in_progress
+        type: string
+    type: object
+  schemas.MessageResponse:
+    properties:
+      body:
+        example: I have been waiting three days for a response from support and still
+          do not have a resolution.
+        type: string
+      id:
+        example: 101
+        type: integer
+      published_at:
+        example: "2026-03-15T09:00:00Z"
+        format: date-time
+        type: string
+      score:
+        example: 0.91
+        type: number
+      source_key:
+        example: brandradar-telegram
+        type: string
+      title:
+        example: Support replies are too slow
+        type: string
+      url:
+        example: https://example.com/posts/101
+        format: uri
+        type: string
+    type: object
+  schemas.Response:
+    properties:
+      error:
+        example: ""
+        type: string
+      result:
+        type: object
+    type: object
+  schemas.SignUpRequest:
+    properties:
+      email:
+        format: email
+        maxLength: 255
+        type: string
+      name:
+        maxLength: 100
+        type: string
+      password:
+        maxLength: 72
+        minLength: 8
+        type: string
+    required:
+    - email
+    - name
+    - password
+    type: object
+  schemas.SignUpResponse:
+    properties:
+      id:
+        type: integer
+      success:
+        type: boolean
+      token:
+        type: string
+    type: object
+  schemas.SourceResponse:
+    properties:
+      id:
+        example: 5
+        type: integer
+      interval:
+        example: 1m0s
+        type: string
+      key:
+        example: brandradar-rss
+        type: string
+      name:
+        example: Example Feed
+        type: string
+      type:
+        example: news
+        type: string
+      url:
+        example: https://example.com/feed
+        format: uri
+        type: string
+    type: object
+  schemas.TopicMessagesResponse:
+    properties:
+      brand_id:
+        example: 1
+        type: integer
+      messages:
+        items:
+          $ref: '#/definitions/schemas.MessageResponse'
+        type: array
+      topic:
+        $ref: '#/definitions/schemas.TopicResponse'
+    type: object
+  schemas.TopicResponse:
+    properties:
+      brand_id:
+        example: 1
+        type: integer
+      confidence:
+        example: 0.22
+        type: number
+      id:
+        example: 10
+        type: integer
+      last_message_at:
+        example: "2026-03-15T09:00:00Z"
+        format: date-time
+        type: string
+      message_count:
+        example: 12
+        type: integer
+      name:
+        example: Customer support
+        type: string
+      score:
+        example: 78
+        type: integer
+    type: object
+  schemas.UpdateBrandRequest:
+    properties:
+      alerts:
+        $ref: '#/definitions/schemas.BrandAlertsUpdateRequest'
+      keywords:
+        items:
+          type: string
+        type: array
+      logo_url:
+        format: uri
+        maxLength: 2048
+        type: string
+      name:
+        maxLength: 255
+        type: string
+    required:
+    - name
+    type: object
+  schemas.UpdateBrandSourceRequest:
+    properties:
+      key:
+        example: brandradar-rss
+        maxLength: 100
+        type: string
+    required:
+    - key
+    type: object
+host: example.com
+info:
+  contact: {}
+  description: Brandradar API
+  title: Prod
+  version: "1.0"
+paths:
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticates a user and sets a JWT auth cookie
+      parameters:
+      - description: Login payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/schemas.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.LoginResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "429":
+          description: Too Many Requests
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      summary: Log in
+      tags:
+      - auth
+  /auth/logout:
+    post:
+      description: Clears the JWT auth cookie on the client. This endpoint does not
+        revoke bearer tokens.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.LogoutResponse'
+              type: object
+        "429":
+          description: Too Many Requests
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      summary: Log out
+      tags:
+      - auth
+  /auth/signup:
+    post:
+      consumes:
+      - application/json
+      description: Registers a new user and sets a JWT auth cookie
+      parameters:
+      - description: Sign up payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/schemas.SignUpRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.SignUpResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "429":
+          description: Too Many Requests
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      summary: Create an account
+      tags:
+      - auth
+  /brands:
+    get:
+      description: Returns all brands available to the current user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.ListBrandsResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List brands
+      tags:
+      - brands
+    post:
+      consumes:
+      - application/json
+      description: Creates a new brand
+      parameters:
+      - description: Create brand payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/schemas.CreateBrandRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.BrandMutationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create brand
+      tags:
+      - brands
+  /brands/{brandId}:
+    delete:
+      description: Deletes a brand by ID
+      parameters:
+      - description: Brand ID
+        in: path
+        name: brandId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.DeleteBrandResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete brand
+      tags:
+      - brands
+    get:
+      description: Returns a brand available to the current user by ID
+      parameters:
+      - description: Brand ID
+        in: path
+        name: brandId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.BrandResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get brand
+      tags:
+      - brands
+    put:
+      consumes:
+      - application/json
+      description: Updates an existing brand
+      parameters:
+      - description: Brand ID
+        in: path
+        name: brandId
+        required: true
+        type: integer
+      - description: Update brand payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/schemas.UpdateBrandRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.BrandMutationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update brand
+      tags:
+      - brands
+  /brands/{brandId}/graph:
+    get:
+      description: Returns hourly graph data for a brand based on published messages
+      parameters:
+      - description: Brand ID
+        in: path
+        name: brandId
+        required: true
+        type: integer
+      - description: Search graph messages by title or body
+        in: query
+        name: q
+        type: string
+      - description: Interval start (RFC3339)
+        in: query
+        name: from
+        type: string
+      - description: Interval end (RFC3339)
+        in: query
+        name: to
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.GetBrandGraphResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get brand graph
+      tags:
+      - topics
+  /brands/{brandId}/sources:
+    get:
+      description: Returns the selected sources for a brand together with the full
+        hardcoded source catalog
+      parameters:
+      - description: Brand ID
+        in: path
+        name: brandId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.ListBrandSourcesResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List brand sources
+      tags:
+      - sources
+    post:
+      consumes:
+      - application/json
+      description: Selects a source from the hardcoded catalog for a brand
+      parameters:
+      - description: Brand ID
+        in: path
+        name: brandId
+        required: true
+        type: integer
+      - description: Create source payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/schemas.CreateBrandSourceRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.BrandSourceMutationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create brand source
+      tags:
+      - sources
+  /brands/{brandId}/sources/{sourceId}:
+    delete:
+      description: Deletes a selected source from a brand
+      parameters:
+      - description: Brand ID
+        in: path
+        name: brandId
+        required: true
+        type: integer
+      - description: Source ID
+        in: path
+        name: sourceId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.DeleteBrandSourceResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete brand source
+      tags:
+      - sources
+    put:
+      consumes:
+      - application/json
+      description: Replaces a selected brand source with another source from the hardcoded
+        catalog
+      parameters:
+      - description: Brand ID
+        in: path
+        name: brandId
+        required: true
+        type: integer
+      - description: Source ID
+        in: path
+        name: sourceId
+        required: true
+        type: integer
+      - description: Update source payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/schemas.UpdateBrandSourceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.BrandSourceMutationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update brand source
+      tags:
+      - sources
+  /brands/{brandId}/topics:
+    get:
+      description: Returns persisted topics for a brand and triggers an asynchronous
+        refresh when the brand topic data is marked dirty
+      parameters:
+      - description: Brand ID
+        in: path
+        name: brandId
+        required: true
+        type: integer
+      - description: Search topic-linked messages by title or body
+        in: query
+        name: q
+        type: string
+      - description: Interval start
+        in: query
+        name: from
+        type: string
+      - description: Interval end
+        in: query
+        name: to
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.ListBrandTopicsResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List brand topics
+      tags:
+      - topics
+  /brands/{brandId}/topics/{topicId}:
+    get:
+      description: Returns persisted messages linked to a brand topic
+      parameters:
+      - description: Brand ID
+        in: path
+        name: brandId
+        required: true
+        type: integer
+      - description: Topic ID
+        in: path
+        name: topicId
+        required: true
+        type: integer
+      - description: Search topic messages by title or body
+        in: query
+        name: q
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.TopicMessagesResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get topic messages
+      tags:
+      - topics
+  /brands/{brandId}/topics/restart:
+    post:
+      description: Cancels active queued/running ML jobs for a brand and enqueues
+        a new one
+      parameters:
+      - description: Brand ID
+        in: path
+        name: brandId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.MLStatusResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Restart brand topics refresh
+      tags:
+      - topics
+  /healthz:
+    get:
+      description: Returns the current API health status
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/schemas.HealthResponse'
+      summary: Health check
+      tags:
+      - system
+  /me:
+    get:
+      description: Returns the authenticated user profile
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/schemas.Response'
+            - properties:
+                result:
+                  $ref: '#/definitions/schemas.GetProfileResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/schemas.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get the current user
+      tags:
+      - users
+schemes:
+- https
+- http
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Cookie
+    type: apiKey
+swagger: "2.0"

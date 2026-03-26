@@ -1,0 +1,26 @@
+{
+  "default_interval": "10m",
+  "sources": [
+    {
+      "key": "brandradar-web",
+      "name": "BrandRadar Website",
+      "url": "http://example.com/",
+      "type": "website",
+      "parser": "website"
+    },
+    {
+      "key": "brandradar-rss",
+      "name": "BrandRadar RSS Website",
+      "url": "http://example.com/rss.xml",
+      "type": "news",
+      "parser": "rss"
+    },
+    {
+      "key": "brandradar-telegram",
+      "name": "Brand Radar Telegram",
+      "url": "https://t.me/brand_radar_case",
+      "type": "social",
+      "parser": "telegram"
+    }
+  ]
+}

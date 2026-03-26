@@ -1,0 +1,5 @@
+.env
+main
+app.log
+*live_sources_test.go
+rss-demo.txt
